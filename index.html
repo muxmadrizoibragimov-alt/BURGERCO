@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>BURGER CO — Craft Smash & Gourmet Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F6F2EA;
+            --espresso: #120F0D;
+            --fire: #E84620;
+            --amber: #F59E0B;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--cream);
+            color: var(--espresso);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.015em;
+        }
+        .font-serif-italic {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+        /* Subtle Film Grain */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 99;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        /* Marquee Animation */
+        @keyframes marqueeRun {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeRun 24s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        /* 3D Perspective Tilt */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+        }
+        /* Custom Builder Layer Animation */
+        .builder-layer {
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* Editorial Row Hover */
+        .editorial-item {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (min-width: 768px) {
+            .editorial-item:hover {
+                background-color: var(--espresso);
+                color: var(--cream);
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+                border-radius: 1.25rem;
+            }
+        }
+        /* Hide Scrollbar on Horizontal Category Pills */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="pb-20 md:pb-0">
+
+    <div class="film-grain"></div>
+
+    <!-- TOP STICKY GLASS NAVBAR -->
+    <header class="sticky top-0 z-40 bg-[#F6F2EA]/85 backdrop-blur-xl border-b border-[#120F0D]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E84620] text-white font-anton text-xl sm:text-2xl flex items-center justify-center shadow-md shadow-[#E84620]/30">
+                    B
+                </div>
+                <div>
+                    <span class="font-anton text-xl sm:text-2xl tracking-wide uppercase block leading-none">BURGER CO<span class="text-[#E84620]">.</span></span>
+                    <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#120F0D]/50">Smash & Grill</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-9 text-xs font-extrabold uppercase tracking-[0.16em]">
+                <a href="#story" class="hover:text-[#E84620] transition">01. Sifat</a>
+                <a href="#builder" class="hover:text-[#E84620] transition">02. Burger Yig'ish</a>
+                <a href="#bestsellers" class="hover:text-[#E84620] transition">03. Xitlar</a>
+                <a href="#menu" class="hover:text-[#E84620] transition">04. Menyu</a>
+                <a href="#branches" class="hover:text-[#E84620] transition">05. Filiallar</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="tel:+998901234567" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-extrabold px-4 py-2.5 rounded-full border border-[#120F0D]/15 hover:bg-[#120F0D] hover:text-white transition">
+                    📞 123-45-67
+                </a>
+                <button onclick="toggleCart()" class="bg-[#120F0D] hover:bg-[#E84620] text-[#F6F2EA] px-4 sm:px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition flex items-center gap-2 shadow-lg">
+                    <span>Savat</span>
+                    <span id="top-cart-count" class="bg-[#E84620] text-white w-5 h-5 rounded-full flex items-center justify-center text-[11px]">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (MOBILE-FIRST EDITORIAL + CINEMA FRAME) -->
+    <section class="pt-6 sm:pt-12 pb-16 sm:pb-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-8 sm:mb-10">
+            <div class="lg:col-span-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E84620]/10 text-[#E84620] text-[11px] font-extrabold uppercase tracking-widest mb-4">
+                    <span class="w-2 h-2 rounded-full bg-[#E84620] animate-ping"></span>
+                    100% Halol Marmar Go'sht • 25 Daqiqada Yetkazish
+                </div>
+                <h1 class="font-anton text-[3.4rem] sm:text-7xl lg:text-[7.2rem] uppercase leading-[0.9] tracking-tight">
+                    HAQIQIY <span class="font-serif-italic font-normal lowercase text-[#E84620] text-[4rem] sm:text-8xl lg:text-[8.2rem]">olovli</span><br>
+                    SMASH BURGER.
+                </h1>
+            </div>
+
+            <div class="lg:col-span-4 space-y-5">
+                <p class="text-sm sm:text-base text-[#120F0D]/75 leading-relaxed font-medium">
+                    Yangi maydalangan mol go'shti 240°C grilda qovuriladi, sariyog'li brioche bulochka va eritilgan haqiqiy chedder bilan sizga issiq yetib boradi.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#menu" class="flex-1 sm:flex-none text-center bg-[#E84620] hover:bg-[#120F0D] text-white font-extrabold text-xs uppercase tracking-widest px-6 py-4 rounded-full transition shadow-xl shadow-[#E84620]/25">
+                        Menyuni Ochish ↓
+                    </a>
+                    <a href="#builder" class="flex-1 sm:flex-none text-center border border-[#120F0D]/20 hover:bg-[#120F0D] hover:text-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-full transition">
+                        Burger Yig'ish ✨
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panoramic Cinema Showcase -->
+        <div class="relative rounded-[2rem] sm:rounded-[2.75rem] overflow-hidden shadow-2xl border border-[#120F0D]/10 h-[360px] sm:h-[520px] lg:h-[600px]">
+            <img id="hero-cinema-img"
+                 src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1800&q=90"
+                 alt="Burger Co Double Smash"
+                 class="w-full h-[115%] object-cover object-center transition-transform duration-150 ease-out">
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-[#120F0D]/90 via-[#120F0D]/20 to-transparent"></div>
+
+            <!-- Floating Rating Badge Top Right -->
+            <div class="absolute top-4 right-4 sm:top-7 sm:right-7 bg-[#120F0D]/80 backdrop-blur-md text-[#F6F2EA] px-4 py-2.5 rounded-2xl border border-white/10 flex items-center gap-2.5">
+                <span class="text-amber-400 text-lg">★</span>
+                <div>
+                    <div class="text-xs font-extrabold">4.9 / 5.0 Reyting</div>
+                    <div class="text-[10px] text-white/60">14,500+ mamnun mijoz</div>
+                </div>
+            </div>
+
+            <!-- Bottom Callout Bar -->
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-10 sm:left-10 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[#F6F2EA]">
+                <div>
+                    <span class="bg-[#E84620] text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+                        Shef Maxsus Retsepti
+                    </span>
+                    <h2 class="font-anton text-3xl sm:text-5xl uppercase mt-2">DOUBLE TRUFFLE SMASH</h2>
+                    <p class="text-xs sm:text-sm text-white/75 mt-1 max-w-md">2x marmar mol go'shti, eritilgan chedder, trufel sousi va karamellashgan piyoz</p>
+                </div>
+                <button onclick="addItemToCart('Double Truffle Smash', 46000, 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80')"
+                        class="w-full sm:w-auto bg-[#F6F2EA] text-[#120F0D] hover:bg-[#E84620] hover:text-white font-extrabold text-xs uppercase tracking-wider px-6 py-4 rounded-full transition shadow-xl">
+                    + Savatga — 46,000 so'm
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFINITE RUNNING MARQUEE -->
+    <div class="bg-[#120F0D] text-[#F6F2EA] py-4 sm:py-5 overflow-hidden border-y border-white/10">
+        <div class="marquee-track flex items-center gap-8 sm:gap-12 font-anton text-xl sm:text-3xl uppercase tracking-wider">
+            <span>🔥 100% HALOL MOL GO'SHTI</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>YANGI BRIOCHE BULOCHKA</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>25 DAQIQADA YETKAZISH</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>PROMO-KOD: BURGER10 (-10%)</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>🔥 100% HALOL MOL GO'SHTI</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>YANGI BRIOCHE BULOCHKA</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>25 DAQIQADA YETKAZISH</span>
+            <span class="text-[#E84620]">✦</span>
+            <span>PROMO-KOD: BURGER10 (-10%)</span>
+            <span class="text-[#E84620]">✦</span>
+        </div>
+    </div>
+
+    <!-- STICKY SCROLL STORYTELLING SECTION -->
+    <section id="story" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            
+            <!-- Left Sticky Image Frame -->
+            <div class="lg:col-span-6 lg:sticky lg:top-24">
+                <div class="rounded-[2rem] overflow-hidden shadow-2xl border border-[#120F0D]/10 h-[320px] sm:h-[480px] relative">
+                    <img id="story-dynamic-img"
+                         src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=90"
+                         alt="Craft Burger"
+                         class="w-full h-full object-cover transition-all duration-500">
+                    <div class="absolute top-4 left-4 bg-[#120F0D]/85 backdrop-blur-md text-[#F6F2EA] px-4 py-2 rounded-full text-xs font-extrabold">
+                        <span id="story-badge">01 / Marmar Mol Go'shti</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Scrolling Cards -->
+            <div class="lg:col-span-6 space-y-6 sm:space-y-12">
+                <div class="story-card p-6 sm:p-9 rounded-3xl bg-white/80 border border-[#120F0D]/10 shadow-sm space-y-3"
+                     data-img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=90"
+                     data-badge="01 / Marmar Mol Go'shti">
+                    <span class="font-anton text-4xl sm:text-5xl text-[#E84620]">01.</span>
+                    <h3 class="font-anton text-2xl sm:text-4xl uppercase">240°C Grilda Qovurilgan Go'sht</h3>
+                    <p class="text-sm sm:text-base text-[#120F0D]/75 leading-relaxed">
+                        Hech qanday muzlatilgan yarim tayyor kotletlar yo'q. Har tong saralangan mol go'shti maydalanadi va buyurtma tushgan soniyada qizigan grilda qovuriladi.
+                    </p>
+                </div>
+
+                <div class="story-card p-6 sm:p-9 rounded-3xl bg-white/80 border border-[#120F0D]/10 shadow-sm space-y-3"
+                     data-img="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1000&q=90"
+                     data-badge="02 / Haqiqiy Chedder & Sous">
+                    <span class="font-anton text-4xl sm:text-5xl text-[#E84620]">02.</span>
+                    <h3 class="font-anton text-2xl sm:text-4xl uppercase">Eritilgan Chedder Va Sirli Sous</h3>
+                    <p class="text-sm sm:text-base text-[#120F0D]/75 leading-relaxed">
+                        Issiq kotlet ustiga qo'yilgan haqiqiy chedder pishlog'i darhol erib, go'sht bilan birlashadi. 7 xil ziravordan tayyorlangan maxsus sous esa ta'mni mukammallashtiradi.
+                    </p>
+                </div>
+
+                <div class="story-card p-6 sm:p-9 rounded-3xl bg-white/80 border border-[#120F0D]/10 shadow-sm space-y-3"
+                     data-img="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=90"
+                     data-badge="03 / Kombo & Tezkor Yetkazish">
+                    <span class="font-anton text-4xl sm:text-5xl text-[#E84620]">03.</span>
+                    <h3 class="font-anton text-2xl sm:text-4xl uppercase">Issiq Termo-Sumkada Yetkazish</h3>
+                    <p class="text-sm sm:text-base text-[#120F0D]/75 leading-relaxed">
+                        Maxsus termo-qadoqlash texnologiyasi tufayli kartoshka fri qarsildoq, burger esa xuddi hozir oshxonadan chiqqandek issiq holda yetib boradi.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CUSTOM BURGER BUILDER -->
+    <section id="builder" class="py-16 sm:py-24 bg-[#120F0D] text-[#F6F2EA] px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-[#E84620] text-xs font-extrabold uppercase tracking-[0.2em]">Interaktiv Konstruktor</span>
+                <h2 class="font-anton text-4xl sm:text-6xl uppercase">O'z Burgeringizni Yig'ing</h2>
+                <p class="text-xs sm:text-sm text-white/65">Kotlet soni, pishloq va sousni tanlang — tizim sizning maxsus burgeringizni yig'ib narxini hisoblaydi</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#1B1714] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 border border-white/10">
+                
+                <!-- Left Visual Layer Stack -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center py-6 bg-[#120F0D] rounded-3xl border border-white/5 relative min-h-[300px]">
+                    <span class="absolute top-4 left-4 text-[10px] uppercase tracking-widest text-white/40 font-bold">Jonli Ko'rinish</span>
+                    
+                    <div id="visual-stack" class="flex flex-col items-center space-y-1.5 w-56">
+                        <!-- Top Bun -->
+                        <div class="builder-layer w-48 h-12 rounded-t-full bg-gradient-to-b from-amber-500 to-amber-700 shadow-lg flex items-center justify-center text-[10px] font-bold text-amber-100/80">
+                            • • Brioche Bulochka • •
+                        </div>
+                        <!-- Sauce Layer -->
+                        <div id="layer-sauce" class="builder-layer w-44 h-2.5 rounded-full bg-orange-500"></div>
+                        <!-- Dynamic Patties & Cheese injected here -->
+                        <div id="layer-core" class="w-full flex flex-col items-center space-y-1.5"></div>
+                        <!-- Lettuce -->
+                        <div id="layer-veggie" class="builder-layer w-52 h-3 rounded-full bg-emerald-500"></div>
+                        <!-- Bottom Bun -->
+                        <div class="builder-layer w-48 h-7 rounded-b-2xl bg-amber-700 shadow-md"></div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <div class="text-xs text-white/50">Sizning maxsus burgeringiz</div>
+                        <div id="builder-total-price" class="font-anton text-3xl text-[#FF6B4A] mt-0.5">36,000 so'm</div>
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Step 1: Meat Count -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-2.5">1. Mol Go'shti Kotleti Soni:</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button onclick="setBuilderMeat(1, this)" class="meat-opt bg-[#E84620] text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition">1x Single</button>
+                            <button onclick="setBuilderMeat(2, this)" class="meat-opt bg-white/5 hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition">2x Double (+12k)</button>
+                            <button onclick="setBuilderMeat(3, this)" class="meat-opt bg-white/5 hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition">3x Triple (+24k)</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Cheese -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-2.5">2. Pishloq Turi:</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="setBuilderCheese('Chedder', 0, '#FACC15', this)" class="cheese-opt bg-[#E84620] text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition">🧀 Klassik Chedder</button>
+                            <button onclick="setBuilderCheese('Double Mozzarella', 5000, '#FEF08A', this)" class="cheese-opt bg-white/5 hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition">🧀 Double Mozzarella (+5k)</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Sauce -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-2.5">3. Maxsus Sous:</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button onclick="setBuilderSauce('Burger Co Maxsus', '#F97316', this)" class="sauce-opt bg-[#E84620] text-white font-bold py-3 rounded-xl text-xs transition">Signature</button>
+                            <button onclick="setBuilderSauce('Smoky BBQ', '#7C2D12', this)" class="sauce-opt bg-white/5 hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs transition">Smoky BBQ</button>
+                            <button onclick="setBuilderSauce('Truffle Mayo', '#FDE68A', this)" class="sauce-opt bg-white/5 hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs transition">Truffle</button>
+                        </div>
+                    </div>
+
+                    <button onclick="addCustomBurgerToCart()" class="w-full bg-[#F6F2EA] hover:bg-[#E84620] text-[#120F0D] hover:text-white font-extrabold uppercase text-xs sm:text-sm tracking-widest py-4 rounded-2xl transition shadow-xl">
+                        + Yig'ilgan Burgerni Savatga Qo'shish
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BESTSELLERS 3D TILT CARDS -->
+    <section id="bestsellers" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-[#E84620] text-xs font-extrabold uppercase tracking-[0.2em]">Top Tanlov</span>
+                <h2 class="font-anton text-4xl sm:text-6xl uppercase mt-1">Eng Mashhur Burgerlar</h2>
+            </div>
+            <p class="text-sm text-[#120F0D]/65 max-w-md">
+                Mijozlarimiz eng ko'p buyurtma beradigan va yuqori baholagan sara retseptlar.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Card 1 -->
+            <div class="card-3d bg-white rounded-[2rem] p-5 border border-[#120F0D]/10 shadow-lg flex flex-col justify-between"
+                 onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <div>
+                    <div class="relative h-60 rounded-2xl overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-[#120F0D] text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">№1 Xit Savdo</span>
+                    </div>
+                    <h3 class="font-anton text-2xl uppercase">Classic Smash Co</h3>
+                    <p class="text-xs text-[#120F0D]/65 mt-2 leading-relaxed">
+                        2x marmar mol go'shti kotleti, chedder pishlog'i, tuzlangan bodring, qizil piyoz va maxsus sous.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-[#120F0D]/10 flex items-center justify-between">
+                    <span class="font-anton text-2xl text-[#E84620]">39,000 so'm</span>
+                    <button onclick="addItemToCart('Classic Smash Co', 39000, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80')"
+                            class="bg-[#120F0D] hover:bg-[#E84620] text-white font-extrabold text-xs uppercase px-5 py-3 rounded-full transition">
+                        + Savatga
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-3d bg-white rounded-[2rem] p-5 border-2 border-[#E84620] shadow-xl flex flex-col justify-between relative"
+                 onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <div>
+                    <div class="relative h-60 rounded-2xl overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=85" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-[#E84620] text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">Olovli Ta'm</span>
+                    </div>
+                    <h3 class="font-anton text-2xl uppercase">Smoky BBQ Inferno</h3>
+                    <p class="text-xs text-[#120F0D]/65 mt-2 leading-relaxed">
+                        Dudlangan BBQ sousi, qarsildoq piyoz halqalari, 2x kotlet, eritilgan chedder va aysberg salati.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-[#120F0D]/10 flex items-center justify-between">
+                    <span class="font-anton text-2xl text-[#E84620]">45,000 so'm</span>
+                    <button onclick="addItemToCart('Smoky BBQ Inferno', 45000, 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=400&q=80')"
+                            class="bg-[#E84620] hover:bg-[#120F0D] text-white font-extrabold text-xs uppercase px-5 py-3 rounded-full transition">
+                        + Savatga
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-3d bg-white rounded-[2rem] p-5 border border-[#120F0D]/10 shadow-lg flex flex-col justify-between"
+                 onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <div>
+                    <div class="relative h-60 rounded-2xl overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=85" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">Kombo Set</span>
+                    </div>
+                    <h3 class="font-anton text-2xl uppercase">Big Burger Co Box</h3>
+                    <p class="text-xs text-[#120F0D]/65 mt-2 leading-relaxed">
+                        Double Smash burger + oltinrang kartoshka fri + muzdek Cola 0.5L + 2 xil maxsus sous.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-[#120F0D]/10 flex items-center justify-between">
+                    <span class="font-anton text-2xl text-[#E84620]">58,000 so'm</span>
+                    <button onclick="addItemToCart('Big Burger Co Box', 58000, 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80')"
+                            class="bg-[#120F0D] hover:bg-[#E84620] text-white font-extrabold text-xs uppercase px-5 py-3 rounded-full transition">
+                        + Savatga
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL SEARCHABLE & FILTERABLE MENU -->
+    <section id="menu" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="text-[#E84620] text-xs font-extrabold uppercase tracking-[0.2em]">To'liq Katalog</span>
+                <h2 class="font-anton text-4xl sm:text-6xl uppercase mt-1">Burger Co Menyu</h2>
+            </div>
+
+            <!-- Search & Category Pills -->
+            <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                <input id="menu-search" oninput="renderMenuCatalog()" type="text" placeholder="🔍 Burger yoki kombo qidirish..."
+                       class="bg-white border border-[#120F0D]/15 focus:border-[#E84620] rounded-full px-5 py-2.5 text-sm outline-none w-full sm:w-64">
+                
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                    <button onclick="setMenuCat('all', this)" class="cat-pill shrink-0 bg-[#120F0D] text-white text-xs font-extrabold uppercase px-4 py-2.5 rounded-full">Barchasi</button>
+                    <button onclick="setMenuCat('burger', this)" class="cat-pill shrink-0 bg-white border border-[#120F0D]/15 text-xs font-extrabold uppercase px-4 py-2.5 rounded-full">Burgerlar</button>
+                    <button onclick="setMenuCat('combo', this)" class="cat-pill shrink-0 bg-white border border-[#120F0D]/15 text-xs font-extrabold uppercase px-4 py-2.5 rounded-full">Kombo Set</button>
+                    <button onclick="setMenuCat('side', this)" class="cat-pill shrink-0 bg-white border border-[#120F0D]/15 text-xs font-extrabold uppercase px-4 py-2.5 rounded-full">Fri & Ichimlik</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="catalog-list" class="divide-y divide-[#120F0D]/15 border-y border-[#120F0D]/15">
+            <!-- Injected via JS -->
+        </div>
+    </section>
+
+    <!-- BRANCHES & FOOTER -->
+    <footer id="branches" class="bg-[#120F0D] text-[#F6F2EA] pt-16 sm:pt-20 pb-12 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+            <div class="lg:col-span-5 space-y-4">
+                <div class="font-anton text-5xl sm:text-6xl uppercase leading-none">
+                    BURGER CO<span class="text-[#E84620]">.</span>
+                </div>
+                <p class="text-sm text-white/65 max-w-sm leading-relaxed">
+                    Haqiqiy smash-burger madaniyati. Har kuni soat 10:00 dan tungi 02:00 gacha issiq yetkazib berish va restoran xizmati.
+                </p>
+            </div>
+
+            <div class="lg:col-span-4 space-y-2 text-sm">
+                <div class="text-xs font-extrabold uppercase tracking-widest text-[#E84620] mb-3">Filiallarimiz</div>
+                <p class="font-bold">📍 Samarqand shahri — Universitet xiyoboni, 14</p>
+                <p class="text-white/60 text-xs">Mo'ljal: Markaziy bog' ro'parasi</p>
+                <p class="font-bold pt-2">📍 Toshkent shahri — Amir Temur ko'chasi, 45</p>
+                <p class="text-white/60 text-xs">Mo'ljal: Minor metrosi yonida</p>
+            </div>
+
+            <div class="lg:col-span-3 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-widest text-[#E84620] mb-2">Buyurtma Markazi</div>
+                <a href="tel:+998901234567" class="block font-anton text-3xl hover:text-[#E84620] transition">+998 (90) 123-45-67</a>
+                <p class="text-xs text-white/60">Yetkazib berish: 25–30 daqiqa</p>
+                <button onclick="toggleCart()" class="bg-[#E84620] text-white font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full">
+                    Savatni Ochish
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-white/45 gap-3">
+            <span>© 2026 BURGER CO. Barcha huquqlar himoyalangan.</span>
+            <span>100% HALOL SERTIFIKATLANGAN GO'SHT</span>
+        </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM QUICK NAVIGATION BAR -->
+    <div class="md:hidden fixed bottom-3 left-3 right-3 z-40 bg-[#120F0D]/95 backdrop-blur-xl text-[#F6F2EA] rounded-2xl px-4 py-2.5 flex items-center justify-around border border-white/15 shadow-2xl">
+        <a href="#" class="flex flex-col items-center text-[10px] font-bold text-white/80 hover:text-[#E84620]">
+            <span class="text-base">🏠</span>
+            <span>Asosiy</span>
+        </a>
+        <a href="#builder" class="flex flex-col items-center text-[10px] font-bold text-white/80 hover:text-[#E84620]">
+            <span class="text-base">✨</span>
+            <span>Yig'ish</span>
+        </a>
+        <a href="#menu" class="flex flex-col items-center text-[10px] font-bold text-white/80 hover:text-[#E84620]">
+            <span class="text-base">🍔</span>
+            <span>Menyu</span>
+        </a>
+        <button onclick="toggleCart()" class="flex items-center gap-2 bg-[#E84620] text-white px-4 py-2 rounded-xl text-xs font-extrabold">
+            <span>🛒 Savat</span>
+            <span id="mobile-cart-badge" class="bg-[#120F0D] px-2 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+    </div>
+
+    <!-- SLIDE-OVER CART & CHECKOUT DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden justify-end">
+        <div class="bg-[#F6F2EA] text-[#120F0D] w-full max-w-md h-full p-5 sm:p-7 flex flex-col justify-between shadow-2xl overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-[#120F0D]/15">
+                    <h3 class="font-anton text-3xl uppercase">Sizning Savatingiz</h3>
+                    <button onclick="toggleCart()" class="w-9 h-9 rounded-full border border-[#120F0D]/20 flex items-center justify-center font-bold hover:bg-[#120F0D] hover:text-white transition">✕</button>
+                </div>
+
+                <div id="cart-items-box" class="mt-4 space-y-2.5 max-h-[38vh] overflow-y-auto pr-1">
+                    <p class="text-sm text-[#120F0D]/50 text-center py-10">Savat hozircha bo'sh</p>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#120F0D]/15 space-y-3 mt-4">
+                <!-- Promo Code -->
+                <div class="flex gap-2">
+                    <input id="promo-input" type="text" placeholder="Promo-kod (masalan: BURGER10)" class="flex-1 bg-white border border-[#120F0D]/20 rounded-xl px-3.5 py-2.5 text-xs font-bold uppercase outline-none">
+                    <button onclick="applyPromo()" class="bg-[#120F0D] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">Qo'llash</button>
+                </div>
+
+                <div class="flex justify-between items-center font-anton text-2xl">
+                    <span>JAMI:</span>
+                    <span id="cart-final-price" class="text-[#E84620]">0 so'm</span>
+                </div>
+
+                <input id="order-cust-name" type="text" placeholder="Ismingiz" class="w-full bg-white border border-[#120F0D]/20 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#E84620]">
+                <input id="order-cust-phone" type="tel" placeholder="Telefon (+998 90 123 45 67)" class="w-full bg-white border border-[#120F0D]/20 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#E84620]">
+                <input id="order-cust-addr" type="text" placeholder="Yetkazib berish manzili" class="w-full bg-white border border-[#120F0D]/20 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#E84620]">
+
+                <button onclick="completeCheckout()" class="w-full bg-[#E84620] hover:bg-[#120F0D] text-white font-extrabold uppercase text-xs tracking-widest py-4 rounded-xl transition shadow-lg">
+                    Buyurtmani Tasdiqlash ✅
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-20 right-4 z-50 bg-[#120F0D] text-white text-xs font-bold px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15 transform translate-x-[150%] transition-transform duration-300">
+        ✅ Savatga qo'shildi!
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. MENU DATABASE & CATALOG RENDERER
+        // ==========================================
+        const catalogData = [
+            { id: 1, num: "01", name: "Double Truffle Smash", cat: "burger", price: 46000, desc: "2x marmar mol go'shti, trufel sousi, chedder, karamellashgan piyoz", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80" },
+            { id: 2, num: "02", name: "Classic Smash Co", cat: "burger", price: 39000, desc: "2x mol go'shti kotleti, chedder pishlog'i, tuzlangan bodring, maxsus sous", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" },
+            { id: 3, num: "03", name: "Smoky BBQ Inferno", cat: "burger", price: 45000, desc: "Dudlangan BBQ sousi, qarsildoq piyoz halqalari, 2x kotlet", img: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, num: "04", name: "Crispy Chicken Gold", cat: "burger", price: 34000, desc: "Qarsildoq tovuq filesi, sarimsoqli qaymoqli sous, aysberg va pomidor", img: "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=400&q=80" },
+            { id: 5, num: "05", name: "Big Burger Co Box", cat: "combo", price: 58000, desc: "Double Smash burger + oltinrang kartoshka fri + Cola 0.5L + 2 ta sous", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80" },
+            { id: 6, num: "06", name: "Student Kombo Set", cat: "combo", price: 44000, desc: "Classic Smash + o'rtacha kartoshka fri + muzdek Cola 0.5L", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&q=80" },
+            { id: 7, num: "07", name: "Cheddar Kartoshka Fri", cat: "side", price: 19000, desc: "Issiq kartoshka fri ustida eritilgan chedder pishlog'i va ko'katlar", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        let activeCat = 'all';
+
+        function setMenuCat(cat, btn) {
+            activeCat = cat;
+            document.querySelectorAll('.cat-pill').forEach(el => {
+                el.classList.remove('bg-[#120F0D]', 'text-white');
+                el.classList.add('bg-white', 'border', 'border-[#120F0D]/15');
+            });
+            btn.classList.remove('bg-white', 'border', 'border-[#120F0D]/15');
+            btn.classList.add('bg-[#120F0D]', 'text-white');
+            renderMenuCatalog();
+        }
+
+        function renderMenuCatalog() {
+            const q = document.getElementById('menu-search').value.toLowerCase().trim();
+            const listEl = document.getElementById('catalog-list');
+
+            const filtered = catalogData.filter(item => {
+                const matchCat = activeCat === 'all' || item.cat === activeCat;
+                const matchText = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="py-12 text-center text-sm text-[#120F0D]/50">Hech narsa topilmadi</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => `
+                <div class="editorial-item py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="font-anton text-lg sm:text-xl text-[#E84620]">${item.num}</span>
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-md shrink-0">
+                        <div>
+                            <h3 class="font-anton text-xl sm:text-2xl uppercase tracking-wide">${item.name}</h3>
+                            <p class="text-xs opacity-70 mt-0.5 max-w-md">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pl-8 sm:pl-0">
+                        <span class="font-anton text-xl sm:text-2xl text-[#E84620]">${item.price.toLocaleString()} so'm</span>
+                        <button onclick="addItemToCart('${item.name}', ${item.price}, '${item.img}')"
+                                class="bg-[#E84620] text-white text-xs font-extrabold uppercase px-4 py-2.5 rounded-full hover:scale-105 transition">
+                            + Savat
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 2. CUSTOM BURGER BUILDER LOGIC
+        // ==========================================
+        let builderState = {
+            meatCount: 1,
+            cheeseName: 'Chedder',
+            cheeseExtra: 0,
+            cheeseColor: '#FACC15',
+            sauceName: 'Burger Co Maxsus',
+            sauceColor: '#F97316'
+        };
+
+        function updateBuilderVisual() {
+            const core = document.getElementById('layer-core');
+            const sauceEl = document.getElementById('layer-sauce');
+            sauceEl.style.backgroundColor = builderState.sauceColor;
+
+            let html = '';
+            for (let i = 0; i < builderState.meatCount; i++) {
+                html += `
+                    <div class="builder-layer w-48 h-2.5 rounded-full shadow-sm" style="background-color: ${builderState.cheeseColor}"></div>
+                    <div class="builder-layer w-50 h-6 rounded-xl bg-gradient-to-r from-[#3B180C] via-[#5C2613] to-[#3B180C] shadow-md flex items-center justify-center text-[9px] font-bold text-amber-200/70">
+                        Marmar Kotlet #${i + 1}
+                    </div>
+                `;
+            }
+            core.innerHTML = html;
+
+            const total = 36000 + (builderState.meatCount - 1) * 12000 + builderState.cheeseExtra;
+            document.getElementById('builder-total-price').innerText = total.toLocaleString() + " so'm";
+        }
+
+        function setBuilderMeat(count, btn) {
+            builderState.meatCount = count;
+            document.querySelectorAll('.meat-opt').forEach(b => {
+                b.classList.remove('bg-[#E84620]');
+                b.classList.add('bg-white/5');
+            });
+            btn.classList.remove('bg-white/5');
+            btn.classList.add('bg-[#E84620]');
+            updateBuilderVisual();
+        }
+
+        function setBuilderCheese(name, extra, color, btn) {
+            builderState.cheeseName = name;
+            builderState.cheeseExtra = extra;
+            builderState.cheeseColor = color;
+            document.querySelectorAll('.cheese-opt').forEach(b => {
+                b.classList.remove('bg-[#E84620]');
+                b.classList.add('bg-white/5');
+            });
+            btn.classList.remove('bg-white/5');
+            btn.classList.add('bg-[#E84620]');
+            updateBuilderVisual();
+        }
+
+        function setBuilderSauce(name, color, btn) {
+            builderState.sauceName = name;
+            builderState.sauceColor = color;
+            document.querySelectorAll('.sauce-opt').forEach(b => {
+                b.classList.remove('bg-[#E84620]');
+                b.classList.add('bg-white/5');
+            });
+            btn.classList.remove('bg-white/5');
+            btn.classList.add('bg-[#E84620]');
+            updateBuilderVisual();
+        }
+
+        function addCustomBurgerToCart() {
+            const price = 36000 + (builderState.meatCount - 1) * 12000 + builderState.cheeseExtra;
+            const title = `Custom ${builderState.meatCount}x Burger (${builderState.cheeseName}, ${builderState.sauceName})`;
+            addItemToCart(title, price, "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80");
+        }
+
+        // ==========================================
+        // 3. SCROLL PARALLAX & 3D TILT EFFECTS
+        // ==========================================
+        const heroCinema = document.getElementById('hero-cinema-img');
+        const storyImg = document.getElementById('story-dynamic-img');
+        const storyBadge = document.getElementById('story-badge');
+        const storyCards = document.querySelectorAll('.story-card');
+
+        window.addEventListener('scroll', () => {
+            const sc = window.scrollY;
+            if (heroCinema && sc < 900) {
+                heroCinema.style.transform = `translateY(${sc * -0.07}px) scale(${1 + sc * 0.00012})`;
+            }
+
+            storyCards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.25) {
+                    const img = card.getAttribute('data-img');
+                    const badge = card.getAttribute('data-badge');
+                    if (storyImg.src !== img) {
+                        storyImg.src = img;
+                        storyBadge.innerText = badge;
+                    }
+                }
+            });
+        });
+
+        function tiltCard(e, el) {
+            if (window.innerWidth < 768) return;
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${y * -10}deg) scale3d(1.02, 1.02, 1.02)`;
+        }
+
+        function resetTilt(el) {
+            el.style.transform = `perspective(900px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)`;
+        }
+
+        // ==========================================
+        // 4. CART, PROMO CODE & CHECKOUT SYSTEM
+        // ==========================================
+        let cart = [];
+        let discountPercent = 0;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.transform = 'translateX(0)';
+            setTimeout(() => {
+                t.style.transform = 'translateX(150%)';
+            }, 2200);
+        }
+
+        function addItemToCart(name, price, img) {
+            cart.push({ name, price, img });
+            updateCartUI();
+            showToast(`✅ ${name} savatga qo'shildi!`);
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (code === 'BURGER10') {
+                discountPercent = 10;
+                updateCartUI();
+                showToast("🎉 BURGER10 promo-kodi faollashdi (-10%)!");
+            } else {
+                alert("Promo-kod noto'g'ri! Sinab ko'ring: BURGER10");
+            }
+        }
+
+        function updateCartUI() {
+            document.getElementById('top-cart-count').innerText = cart.length;
+            document.getElementById('mobile-cart-badge').innerText = cart.length;
+
+            const box = document.getElementById('cart-items-box');
+            const totalEl = document.getElementById('cart-final-price');
+
+            if (cart.length === 0) {
+                box.innerHTML = `<p class="text-sm text-[#120F0D]/50 text-center py-10">Savat hozircha bo'sh</p>`;
+                totalEl.innerText = "0 so'm";
+                return;
+            }
+
+            let rawTotal = 0;
+            box.innerHTML = cart.map((item, idx) => {
+                rawTotal += item.price;
+                return `
+                    <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-[#120F0D]/10">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.img}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                            <div>
+                                <div class="font-bold text-xs sm:text-sm leading-snug">${item.name}</div>
+                                <div class="text-xs font-extrabold text-[#E84620]">${item.price.toLocaleString()} so'm</div>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="text-xs font-bold w-7 h-7 rounded-full hover:bg-red-100 text-red-600">✕</button>
+                    </div>
+                `;
+            }).join('');
+
+            const finalTotal = Math.round(rawTotal * (1 - discountPercent / 100));
+            totalEl.innerText = finalTotal.toLocaleString() + " so'm" + (discountPercent > 0 ? ` (-${discountPercent}%)` : '');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function completeCheckout() {
+            if (cart.length === 0) return alert("Avval menyudan mahsulot tanlang!");
+            const name = document.getElementById('order-cust-name').value.trim();
+            const phone = document.getElementById('order-cust-phone').value.trim();
+            if (!name || !phone) return alert("Iltimos, ismingiz va telefon raqamingizni kiriting!");
+
+            alert(`Rahmat, ${name}! Buyurtmangiz qabul qilindi. 25 daqiqa ichida issiq holda yetkazib beramiz!`);
+            cart = [];
+            discountPercent = 0;
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Init
+        updateBuilderVisual();
+        renderMenuCatalog();
+    </script>
+</body>
+</html>
